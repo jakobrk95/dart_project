@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  dart:
+    build: .
+    container_name: dart_analytics
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Block Storage volume mounted at /mnt/dart_data on the host.
+      # On local dev, create ./data/ manually and change this to ./data:/app/data
+      - /mnt/dart_data:/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    command: scheduler
